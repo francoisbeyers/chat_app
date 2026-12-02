@@ -479,5 +479,132 @@ window.FR_DATA = (function () {
     ['Respond', 'Close the text and answer a related question in your own words.'],
   ];
 
-  return { CARDS, SCENARIOS, GLOSS, DIALOGUES, MISSIONS, BLOCKS, GRAMMAR, TUTOR_BRIEF, AI_PROMPT, LOOP };
+
+  // Camille's pronunciation lessons. Each item: fr, en, tip (Camille's coaching).
+  // Long sentences are drilled with backward build-up automatically.
+  const LESSONS = [
+    {
+      id: 'basics', title: 'Les mots de tous les jours', en: 'Everyday words', week: 1,
+      intro: [['fr', 'Bonjour ! Je suis Camille.'], ['en', "Hi, I'm Camille, your French tutor. We'll start with words you'll use every day. Listen to me, then say each one out loud. I'll tell you how it went."]],
+      items: [
+        { fr: 'Bonjour', en: 'Hello', tip: "Two even syllables: bon-jour. The 'on' is nasal — air through your nose, and don't pronounce the n." },
+        { fr: 'Merci beaucoup', en: 'Thank you very much', tip: "Keep 'mer' short. In 'beaucoup', the p at the end is silent." },
+        { fr: "S'il vous plaît", en: 'Please', tip: "It runs together as one word: sil-voo-pleh. The t at the end is silent." },
+        { fr: 'Excusez-moi', en: 'Excuse me', tip: "Three beats: ex-cu-zé, then moi. The s sounds like a z between vowels." },
+        { fr: 'Au revoir', en: 'Goodbye', tip: "The 'e' in 'revoir' almost disappears: o-rvwar." },
+        { fr: 'Je ne comprends pas', en: "I don't understand", tip: "In everyday speech the e's are very light. The d and s at the end of 'comprends pas' are silent." },
+      ],
+    },
+    {
+      id: 'u-ou', title: 'Les sons « u » et « ou »', en: 'The u and ou sounds', week: 1,
+      intro: [['en', "This is the most important pair for English speakers. 'Ou' is like the oo in 'food'. For 'u', say 'ee', then round your lips as if to whistle, but keep your tongue where it is."], ['fr', 'Écoutez bien : tu… tout.']],
+      items: [
+        { fr: 'tu', en: 'you', tip: "Say 'ee', then round your lips. Your tongue stays forward." },
+        { fr: 'tout', en: 'all', tip: "Lips rounded and pushed forward, tongue pulled back: 'too'." },
+        { fr: 'la rue', en: 'the street', tip: "'Rue' uses the u sound — lips rounded, tongue forward." },
+        { fr: 'la roue', en: 'the wheel', tip: "'Roue' uses ou, like 'roo'." },
+        { fr: 'dessus', en: 'on top', tip: 'Ends in u.' },
+        { fr: 'dessous', en: 'underneath', tip: 'Ends in ou.' },
+        { fr: 'Vous avez vu la rue ?', en: 'Did you see the street?', tip: "vous (ou) — vu (u) — rue (u). Go slowly at first." },
+      ],
+    },
+    {
+      id: 'r', title: 'Le R français', en: 'The French R', week: 1,
+      intro: [['en', "The French R is made at the back of your throat, a bit like a very soft gargle. Keep the tip of your tongue down, behind your bottom teeth. Don't roll it and don't use the English R."], ['fr', 'Écoutez : rue, Paris, merci.']],
+      items: [
+        { fr: 'rue', en: 'street', tip: 'Start with the soft gargle, then the u sound.' },
+        { fr: 'Paris', en: 'Paris', tip: "The s is silent: pa-ri." },
+        { fr: 'merci', en: 'thank you', tip: 'The R comes at the end of the first syllable — keep it light.' },
+        { fr: 'très', en: 'very', tip: 'The R slides straight into the vowel. The s is silent.' },
+        { fr: 'Je voudrais', en: 'I would like', tip: "'voudrais' ends with an 'eh' sound; the s is silent." },
+        { fr: 'Je voudrais un croissant, s\'il vous plaît.', en: "I'd like a croissant, please.", tip: "'Croissant' — kr-wa-ssan, with a nasal 'an' at the end." },
+      ],
+    },
+    {
+      id: 'nasal', title: 'Les voyelles nasales', en: 'Nasal vowels', week: 1,
+      intro: [['en', "French has vowels where air goes through your nose. The n or m after them is not pronounced. Try holding your nose: you should feel it vibrate."], ['fr', 'Écoutez : bon, vin, blanc.']],
+      items: [
+        { fr: 'bon', en: 'good', tip: "'On' — round lips, nasal. Don't close it with an n." },
+        { fr: 'le vin', en: 'the wine', tip: "'In' — lips spread, nasal." },
+        { fr: 'blanc', en: 'white', tip: "'An' — mouth open wide, nasal. The c is silent." },
+        { fr: 'le pain', en: 'the bread', tip: "'ain' sounds like 'in'." },
+        { fr: 'onze', en: 'eleven', tip: "Nasal 'on', then z." },
+        { fr: 'Un vin blanc, s\'il vous plaît.', en: 'A white wine, please.', tip: 'Three nasal vowels in a row: un, vin, blanc.' },
+      ],
+    },
+    {
+      id: 'silent', title: 'Les lettres muettes', en: 'Silent letters', week: 1,
+      intro: [['en', "Most consonants at the end of a French word are silent. A helpful exception is the word 'careful': c, r, f and l are often pronounced. And the -ent at the end of verbs like 'ils parlent' is completely silent."], ['fr', 'Écoutez : petit, beaucoup, ils parlent.']],
+      items: [
+        { fr: 'petit', en: 'small', tip: 'The t is silent: pe-ti.' },
+        { fr: 'trop', en: 'too much', tip: 'The p is silent.' },
+        { fr: 'Vous parlez', en: 'You speak', tip: "-ez sounds like 'ay'. The z is silent." },
+        { fr: 'Ils parlent', en: 'They speak', tip: "'parlent' sounds exactly like 'parle'. -ent is silent here." },
+        { fr: 'bonjour, le parc, neuf, avril', en: 'hello, the park, nine, April', tip: "Careful words: the final r, c, f and l ARE pronounced." },
+        { fr: 'Les enfants sont petits.', en: 'The children are small.', tip: "Lots of silent letters: les, enfants, sont, petits." },
+      ],
+    },
+    {
+      id: 'e', title: 'é, è et e', en: 'The three e sounds', week: 3,
+      intro: [['en', "é is a closed sound, a bit like 'ay' but shorter, with no glide. è and ê are more open, like the e in 'bed'. A plain e is often very soft, or not said at all."], ['fr', 'Écoutez : café, très, je.']],
+      items: [
+        { fr: 'le café', en: 'the coffee', tip: 'Short, closed é. No "ay-ee" glide.' },
+        { fr: "l'été", en: 'summer', tip: 'Two closed é sounds.' },
+        { fr: 'la mère', en: 'the mother', tip: "Open è, like 'bed'." },
+        { fr: 'la fenêtre', en: 'the window', tip: "Open ê. The first e is almost silent: f'nêtre." },
+        { fr: 'Je me lève', en: 'I get up', tip: 'Soft e, soft e, then an open è.' },
+        { fr: "J'ai réservé une chambre.", en: 'I booked a room.', tip: "'réservé' has three closed é sounds." },
+      ],
+    },
+    {
+      id: 'liaison', title: 'La liaison', en: 'Linking words', week: 3,
+      intro: [['en', "When a word ending in a silent consonant comes before a vowel, the consonant often comes back and links to the next word. An s or x becomes a z sound."], ['fr', 'Écoutez : vous avez, les amis.']],
+      items: [
+        { fr: 'Vous avez', en: 'You have', tip: 'voo-za-vé. The s links as a z.' },
+        { fr: 'les amis', en: 'the friends', tip: 'lé-za-mi.' },
+        { fr: 'un hôtel', en: 'a hotel', tip: 'The n links: un-nô-tel. The h is silent.' },
+        { fr: "C'est un problème", en: "It's a problem", tip: "The t links: sé-tun." },
+        { fr: 'deux heures', en: 'two hours / two o’clock', tip: 'deu-zeur.' },
+        { fr: 'Vous avez une chambre ?', en: 'Do you have a room?', tip: 'Link vous-avez, and let your voice rise at the end for the question.' },
+      ],
+    },
+    {
+      id: 'numbers', title: 'Les nombres difficiles', en: 'Tricky numbers', week: 3,
+      intro: [['en', "Some numbers change their sound depending on what follows. Six and dix end with an s sound on their own, but a z sound before a vowel."], ['fr', 'Écoutez : six, six euros.']],
+      items: [
+        { fr: 'six', en: 'six', tip: "On its own: 'sees'." },
+        { fr: 'six euros', en: 'six euros', tip: 'Liaison: see-zeu-ro.' },
+        { fr: 'huit', en: 'eight', tip: "'weet'. The t is pronounced." },
+        { fr: 'vingt', en: 'twenty', tip: "Nasal 'in'; the g and t are silent." },
+        { fr: 'quatre-vingts', en: 'eighty', tip: 'Literally four-twenties. Run it together.' },
+        { fr: 'neuf heures', en: 'nine o’clock', tip: "Before 'heures', the f sounds like a v: neu-veur." },
+        { fr: 'Ça fait quarante-deux euros.', en: "That's forty-two euros.", tip: 'deux euros: deu-zeu-ro.' },
+      ],
+    },
+    {
+      id: 'survival', title: 'Les phrases de survie', en: 'Survival sentences', week: 1,
+      intro: [['en', "Now full sentences. I'll start with the end of each sentence and build it up backwards. It's easier to keep a natural rhythm that way."], ['fr', 'On y va !']],
+      items: [
+        { fr: "Vous pouvez répéter, s'il vous plaît ?", en: 'Can you repeat, please?', tip: 'Let your voice rise slightly at the end.' },
+        { fr: "Plus lentement, s'il vous plaît.", en: 'More slowly, please.', tip: "'Plus' here: the s is silent. 'Lentement' has two nasal 'an' sounds." },
+        { fr: "Qu'est-ce que ça veut dire ?", en: 'What does that mean?', tip: "Say it quickly as one block: kes-keu-sa-veu-dir." },
+        { fr: 'Je débute en français.', en: "I'm a beginner in French.", tip: "'débute' uses the u sound." },
+        { fr: "Je voudrais un café, s'il vous plaît.", en: "I'd like a coffee, please.", tip: 'French gives each syllable about the same weight. Slight stress on the last syllable of each group.' },
+        { fr: "Si j'ai bien compris, le train part à dix heures ?", en: 'If I understood correctly, the train leaves at ten?', tip: "dix heures: dee-zeur." },
+      ],
+    },
+    {
+      id: 'rhythm', title: 'Le rythme et la mélodie', en: 'Rhythm and intonation', week: 5,
+      intro: [['en', "French rhythm is even. Instead of stressing words, you lengthen the last syllable of each group of words. For a yes-or-no question, your voice simply goes up at the end."], ['fr', 'Écoutez : Vous parlez anglais ?']],
+      items: [
+        { fr: 'Vous parlez anglais ?', en: 'Do you speak English?', tip: 'Rise at the end — that alone makes it a question.' },
+        { fr: "Je m'appelle Camille, j'habite à Lyon.", en: "My name is Camille, I live in Lyon.", tip: 'Two groups. A small rise after Camille, then fall at the end.' },
+        { fr: "Le train est en retard, alors je vais prendre le bus.", en: "The train is late, so I'm going to take the bus.", tip: "Group 1 rises, group 2 falls." },
+        { fr: 'Hier, je suis allé au marché.', en: 'Yesterday I went to the market.', tip: 'Small pause after Hier.' },
+        { fr: "C'est où, la gare ?", en: "Where's the station?", tip: 'Very common spoken form. Rise on où.' },
+      ],
+    },
+  ];
+
+  return { LESSONS, CARDS, SCENARIOS, GLOSS, DIALOGUES, MISSIONS, BLOCKS, GRAMMAR, TUTOR_BRIEF, AI_PROMPT, LOOP };
 })();

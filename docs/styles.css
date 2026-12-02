@@ -113,3 +113,20 @@ nav a.on { color: var(--accent); font-weight: 700; }
 #timer[hidden], #toast[hidden] { display: none; }
 #timer button { background: transparent; color: #fff; padding: 2px 8px; }
 #toast { position: fixed; left: 50%; transform: translateX(-50%); bottom: calc(var(--nav) + 16px + env(safe-area-inset-bottom)); background: #222; color: #fff; padding: 10px 16px; border-radius: 20px; font-size: .9rem; z-index: 10; max-width: 90vw; }
+
+/* Camille */
+.tutor { display: flex; gap: 10px; align-items: flex-start; text-align: left; }
+.avatar { flex: none; width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; font: 700 1.3rem Georgia, serif; color: #fff;
+  background: linear-gradient(135deg, #e63946 0%, #e63946 33%, #3a6ee8 33%, #1f3a93 100%); box-shadow: 0 2px 6px rgba(0,0,0,.15); }
+.say { position: relative; flex: 1; background: var(--bg); border-radius: 4px 14px 14px 14px; padding: 10px 36px 10px 12px; }
+.say .fr { font-size: 1.08rem; margin: 2px 0; }
+.say .en { color: var(--muted); font-size: .95rem; margin: 2px 0; }
+.say > .ico { position: absolute; top: 6px; right: 4px; }
+.say .row { margin-top: 6px; }
+.words { line-height: 1.9; }
+button.w { background: transparent; color: inherit; padding: 2px 3px; margin: 0; font: inherit; font-weight: 400; border-radius: 6px; border-bottom: 2px dotted var(--line); }
+button.w:active { background: var(--hl); }
+button.mic { padding: 14px 22px; font-size: 1.05rem; border-radius: 30px; margin-top: 10px; }
+.target.passed { border: 2px solid var(--ok); }
+.small { font-size: .85rem; }
+.scen.soon { opacity: .75; }

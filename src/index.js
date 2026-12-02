@@ -14,6 +14,8 @@ const port = process.env.PORT || 3000
 const publicDirectoryPath = path.join(__dirname, '../public')
 
 app.use(express.static(publicDirectoryPath))
+// French practice app (static PWA in /docs, also deployable to GitHub Pages)
+app.use('/french', express.static(path.join(__dirname, '../docs')))
 
 io.on('connection', (socket) => {
     console.log('New WebSocket connection')

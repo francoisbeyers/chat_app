@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" rx="112" fill="#1f3a93"/>
+  <rect x="0" y="400" width="171" height="40" fill="#3a6ee8"/>
+  <rect x="171" y="400" width="170" height="40" fill="#ffffff"/>
+  <rect x="341" y="400" width="171" height="40" fill="#e63946"/>
+  <text x="256" y="320" font-family="Georgia, 'DejaVu Serif', serif" font-size="210" font-weight="700" text-anchor="middle" fill="#ffffff">Fr</text>
+</svg>

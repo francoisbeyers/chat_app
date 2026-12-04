@@ -22,4 +22,4 @@ A mission-based French trainer in [`docs/`](docs/). It is a static, installable 
 - **GitHub Pages**: Settings → Pages → deploy from branch, folder `/docs`. Then open the URL on your phone and choose *Add to Home Screen*.
 - **Local**: `npm start`, then open `http://<your-computer-ip>:3000/french/` on your phone. The microphone needs HTTPS (or localhost), so recording and speech checks only work via Pages or another HTTPS host.
 
-For the best audio, install a good female French voice (e.g. Amélie or Audrey on iPhone) plus an English one; Camille picks them automatically, or choose them in Log → Settings. On iPhone: Settings → Accessibility → Spoken Content → Voices → French. On Android: Google Text-to-speech → French.
+For the best audio, install a good female French (France) voice — on iPhone, Audrey in its Enhanced or Premium version plus an English one; Camille picks them automatically, or choose them in Log → Settings. On iPhone: Settings → Accessibility → Spoken Content → Voices → French. On Android: Google Text-to-speech → French.

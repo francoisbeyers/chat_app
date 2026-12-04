@@ -85,7 +85,7 @@
   // Camille to speak English in her own (French-accented) voice.
   const synth = window.speechSynthesis;
   let voices = [], enVoices = [];
-  const FEMALE = /am[ée]lie|audrey|aur[ée]lie|marie|c[ée]line|virginie|denise|julie|hortense|[ée]lo[iï]se|vivienne|chantal|juliette|l[ée]a\b|sylvie|caroline|brigitte|coralie|charline|google fran[çc]ais|samantha|karen|serena|moira|tessa|kate|fiona|victoria|zira|aria|jenny|susan|libby|sonia|hazel|female|femme/i;
+  const FEMALE = /am[ée]lie|audrey|aur[ée]lie|marie|c[ée]line|virginie|denise|julie|hortense|[ée]lo[iï]se|vivienne|chantal|juliette|l[ée]a\b|sylvie|caroline|brigitte|coralie|charline|google fran[çc]ais|samantha|ava\b|zo[eé]|allison|nicky|stephanie|martha|jo[eë]lle|no[eë]lle|karen|serena|moira|tessa|kate|fiona|victoria|zira|aria|jenny|susan|libby|sonia|hazel|female|femme/i;
   const MALE = /thomas|nicolas|henri|paul|daniel|jacques|r[ée]my|claude|antoine|alain|guillaume|mathieu|fred|alex\b|david|mark|george|male\b|homme/i;
   function loadVoices() {
     const all = synth ? synth.getVoices() : [];
@@ -93,7 +93,14 @@
     enVoices = all.filter((v) => /^en/i.test(v.lang));
   }
   if (synth) { loadVoices(); synth.onvoiceschanged = () => { loadVoices(); if (route() === 'more') render(); }; }
-  const rank = (v) => (FEMALE.test(v.name) ? 4 : 0) - (MALE.test(v.name) ? 4 : 0) + (/premium|enhanced|natural|neural|google/i.test(v.name) ? 2 : 0) + (/fr-FR|en-GB/i.test(v.lang) ? 1 : 0);
+  // Quality matters more than gender: a downloaded Premium/Enhanced voice beats a
+  // basic one. iPhone also lists joke and old "Eloquence" voices — never pick those.
+  const NOVELTY = /albert|bad news|bahh|bells|boing|bubbles|cellos|good news|jester|organ|superstar|trinoids|whisper|wobble|zarvox|deranged|hysterical|pipe organ|fred|junior|kathy|ralph|eddy|flo\b|grandma|grandpa|reed|rocko|sandy|shelley|eloquence/i;
+  const quality = (v) => { const id = v.name + ' ' + v.voiceURI; return /premium/i.test(id) ? 3 : /enhanced|neural|natural/i.test(id) ? 2 : /google/i.test(id) ? 1 : 0; };
+  const QLABEL = ['', ' · Google', ' · Enhanced', ' · Premium'];
+  const rank = (v) => (NOVELTY.test(v.name + ' ' + v.voiceURI) ? -50 : 0) + quality(v) * 6 + (FEMALE.test(v.name) ? 4 : 0) - (MALE.test(v.name) ? 4 : 0) + (/fr-FR|en-GB|en-US/i.test(v.lang) ? 1 : 0) - (/^fr/i.test(v.lang) && !/fr-FR/i.test(v.lang) ? 20 : 0); // Camille is from France
+  const sortVoices = (list) => list.filter((v) => !NOVELTY.test(v.name + ' ' + v.voiceURI)).sort((a, b) => rank(b) - rank(a));
+  const voiceOpt = (v, cur) => `<option value="${esc(v.voiceURI)}" ${v.voiceURI === cur ? 'selected' : ''}>${esc(v.name.replace(/\s*\((premium|enhanced)\)/i, ''))} (${v.lang})${QLABEL[quality(v)]}</option>`;
   const best = (list) => list.slice().sort((a, b) => rank(b) - rank(a))[0] || null;
   function camilleVoice() { return voices.find((v) => v.voiceURI === S.settings.voice) || best(voices); }
   function englishVoice() { return enVoices.find((v) => v.voiceURI === S.settings.enVoice) || best(enVoices); }
@@ -669,10 +676,11 @@
         <label>New phrases per day: <b id="npdV">${s.newPerDay}</b><input type="range" min="3" max="20" id="setNew" value="${s.newPerDay}"></label>
         <label>Speech speed: <b id="rateV">${s.rate}</b><input type="range" min="0.5" max="1.2" step="0.05" id="setRate" value="${s.rate}"></label>
         <label>Camille's voice (French)<select id="setVoice"><option value="">Automatic (female voice preferred)</option>
-          ${voices.map((v) => `<option value="${esc(v.voiceURI)}" ${v.voiceURI === s.voice ? 'selected' : ''}>${esc(v.name)} (${v.lang})</option>`).join('')}</select></label>
+          ${sortVoices(voices).map((v) => voiceOpt(v, s.voice)).join('')}</select></label>
         ${voices.length ? '' : '<p class="warn">No French voice found. On iPhone: Settings → Accessibility → Spoken Content → Voices → French. On Android: install French in Google Text-to-speech.</p>'}
         <label>Camille's English voice<select id="setEnVoice"><option value="">Automatic</option>
-          ${enVoices.map((v) => `<option value="${esc(v.voiceURI)}" ${v.voiceURI === s.enVoice ? 'selected' : ''}>${esc(v.name)} (${v.lang})</option>`).join('')}</select></label>
+          ${sortVoices(enVoices).map((v) => voiceOpt(v, s.enVoice)).join('')}</select></label>
+        <p class="muted small">Best voices are listed first. For a more natural voice, download a “Premium” or “Enhanced” one in your phone's settings, then fully close and reopen this app.</p>
         <label class="switch"><input type="checkbox" id="setEnAudio" ${s.englishAudio ? 'checked' : ''}> Camille speaks her English explanations aloud</label>
         <label class="switch"><input type="checkbox" id="setAccent" ${s.accent ? 'checked' : ''}> …in her French voice (with an accent)</label>
         <button class="sm" data-act="testVoices">🔊 Test Camille's voices</button>
@@ -693,9 +701,9 @@
     bind('#setLevel', (el) => { s.level = el.value; s.newPerDay = el.value === 'revive' ? 12 : 8; render(); });
     bind('#setNew', (el) => { s.newPerDay = +el.value; });
     bind('#setRate', (el) => { s.rate = +el.value; });
-    bind('#setVoice', (el) => { s.voice = el.value; });
+    bind('#setVoice', (el) => { s.voice = el.value; speakSeq([['fr', 'Bonjour, je suis Camille. On y va ?']]); });
     bind('#setAudio', (el) => { s.audioFirst = el.checked; });
-    bind('#setEnVoice', (el) => { s.enVoice = el.value; });
+    bind('#setEnVoice', (el) => { s.enVoice = el.value; speakSeq([['en', "Hi, this is how I'll sound when I explain things in English."]]); });
     bind('#setEnAudio', (el) => { s.englishAudio = el.checked; });
     bind('#setAccent', (el) => { s.accent = el.checked; });
     $('#setNew').addEventListener('input', (e) => ($('#npdV').textContent = e.target.value));
